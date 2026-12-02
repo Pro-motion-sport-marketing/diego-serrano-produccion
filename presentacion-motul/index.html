@@ -120,6 +120,9 @@ p.red{width:fit-content}
 .bg2{opacity:0}
 .slide.on .bg2{animation:x2 11s ease-out both}
 @keyframes x2{0%,40%{opacity:0;transform:scale(1.02)}50%{opacity:1}100%{opacity:1;transform:scale(1.09)}}
+.slide.on .tout{animation:tout 1s 8s ease both}
+@keyframes tout{to{opacity:0;transform:translateY(20px)}}
+.slide.on .sout{animation:tout 1s 8s ease both}
 /* inicio */
 #start{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(0,0,0,.82);cursor:pointer;font-family:Clash}
 #start button{font:600 30px Clash;letter-spacing:.18em;text-transform:uppercase;background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:24px 54px;cursor:pointer}
@@ -136,11 +139,11 @@ body:hover #hint{opacity:1}
 <div id="stage">
 
 <!-- 1 · Intro -->
-<section class="slide" data-d="13300">
-  <video class="bg" src="media/intro.mp4" muted playsinline preload="auto"></video>
-  <div class="shade" style="background:linear-gradient(90deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.45) 34%,rgba(10,10,10,0) 58%)"></div>
+<section class="slide" data-d="video" data-audio="1">
+  <video class="bg" src="media/intro.mp4" playsinline preload="auto"></video>
+  <div class="shade sout" style="background:linear-gradient(90deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.45) 34%,rgba(10,10,10,0) 58%)"></div>
   <div class="logos"><img src="media/des-blanco.svg" alt="DES"><img class="mot" src="media/motul.png" alt="Motul"></div>
-  <div class="t" style="left:130px;bottom:170px">
+  <div class="t tout" style="left:130px;bottom:170px">
     <p class="kick a">Temporada 2026 · Rueda de prensa</p>
     <h1 class="h1 a2" style="margin-top:28px">Diego<br>Serrano</h1>
     <p class="h3 a3" style="margin-top:30px;color:var(--muted)">Piloto · Cuenca, Ecuador</p>
@@ -278,7 +281,7 @@ body:hover #hint{opacity:1}
 </section>
 
 <!-- 13 · Motul y Tedasa -->
-<section class="slide" data-d="15600">
+<section class="slide" data-d="9600">
   <video class="bg" src="media/activacion.mp4" muted playsinline preload="none"></video>
   <div class="shade"></div>
   <div class="t" style="left:130px;top:170px;width:820px">
@@ -315,7 +318,7 @@ body:hover #hint{opacity:1}
 
 <!-- 18 · Cierre -->
 <section class="slide" data-d="9000">
-  <video class="bg" src="media/noche.mp4" muted loop playsinline preload="none"></video>
+  <img class="bg" src="media/g-09793.jpg" alt="">
   <div class="dark" style="background:rgba(10,10,10,.55)"></div>
   <div class="t" style="left:0;right:0;top:290px;text-align:center">
     <img class="a" src="media/des-blanco.svg" alt="DES" style="height:110px">
@@ -338,7 +341,7 @@ const FECHAS=[
  {d:'14–16 mar',k:'Nacional de Rally · 1.ª válida',ev:'Rally Ambato',res:'1.º en categoría y en tracción',bg:'DXqEssyjcTY_1.jpg',ph:[{v:'r-DV2VkllDXLV',c:'Primer día cumplido',n:'6 469'},{v:'r-DV7Wz0sjZwr',c:'Victoria en la primera válida',n:'10 304'}]},
  {d:'Abril',k:'Nacional de Circuitos · 2.ª válida',ev:'Circuito Tulcán',res:'Lluvia, intensidad y velocidad a fondo',bg:'DXdOJQ3Da3-_0.jpg',ph:[{i:['DXdOJQ3Da3-_0','DXdOJQ3Da3-_1','DXdOJQ3Da3-_2','DXdOJQ3Da3-_3','DXdOJQ3Da3-_4'],c:'Carrusel · Tulcán',n:'6 018'}]},
  {d:'24–26 abr',k:'Nacional de Rally · 2.ª válida',ev:'Rally Gualaceo',res:'1.º en RC4, en casa',bg:'DXqEssyjcTY_0.jpg',ph:[{v:'r-DXhtYALCblH',c:'Día de carrera con Motul'},{i:['DXqEssyjcTY_0','DXhbJVRkSaV_0','DXqEssyjcTY_1','DXqEssyjcTY_2','DXhbJVRkSaV_1','DXqEssyjcTY_3','DXqEssyjcTY_4','DXhbJVRkSaV_2'],c:'Campeones RC4',n:'6 587'},{v:'r-DXkZCcwgTAl',c:'La noche de Gualaceo',n:'5 090'}]},
- {d:'29–30 may',k:'Nacional de Rally · 3.ª válida',ev:'Rally Imbabura',res:'1.º en RC4',bg:'DY7y8F0iQJq_0.jpg',ph:[{v:'r-DY76TwKB5nw',c:'Comienza la 3.ª fecha'},{i:['DY7y8F0iQJq_0','DY7y8F0iQJq_1','DY7y8F0iQJq_2','DY7y8F0iQJq_3','DY7y8F0iQJq_4','DY7y8F0iQJq_5','DY7y8F0iQJq_6','DY7y8F0iQJq_7'],c:'Race Day Imbabura',n:'7 665'},{v:'r-DZBeB31NWF_',c:'Nunca es una carrera más',n:'6 910'}]},
+ {d:'29–30 may',k:'Nacional de Rally · 3.ª válida',ev:'Rally Imbabura',res:'1.º en RC4',bg:'DY7y8F0iQJq_0.jpg',ph:[{v:'r-DY76TwKB5nw',c:'Comienza la 3.ª fecha'},{i:['DY7y8F0iQJq_0','DY7y8F0iQJq_1','DY7y8F0iQJq_2','DY7y8F0iQJq_3','DY7y8F0iQJq_4','DY7y8F0iQJq_5','DY7y8F0iQJq_6','DY7y8F0iQJq_7'],c:'Race Day Imbabura',n:'7 665'}]},
  {d:'27–28 jun',k:'Nacional de Circuitos · 3.ª válida',ev:'Circuito Cañar',res:'Pole y victoria total',bg:'DaGtu5aAeo9_0.jpg',ph:[{v:'r-DaIn8dHx_dl',c:'Victoria total en Cañar',n:'5 253'},{i:['DaGtu5aAeo9_0','DaMWr-tDTsM_0','DaGtu5aAeo9_1','DaGDbHxnIna_0','DaGtu5aAeo9_2','DaMWr-tDTsM_1','DaGtu5aAeo9_3','DaMWr-tDTsM_2'],c:'Carruseles de Cañar',n:'10 358'},{v:'r-Da6uVMoNg_A',c:'Clio vs Fiat Abarth',n:'11 680'}]},
  {d:'Julio',k:'Nacional de Circuitos · 4.ª válida',ev:'Circuito Salinas',res:'2.º en la categoría Open',bg:'DbHQ2x4nCWI_0.jpg',ph:[{i:['DbHQ2x4nCWI_0','DbHQ2x4nCWI_1','DbHQ2x4nCWI_2','DbHQ2x4nCWI_3','DbHQ2x4nCWI_4'],c:'Fin de semana en Salinas',n:'7 243'},{v:'r-Dbeq1mitD5e',c:'Detrás de cada fecha, un equipo'}]},
  {d:'4–6 sep',k:'Nacional de Rally · 4.ª válida',ev:'Rally Chimborazo',res:'1.º en RC4 y líder de la Rally Cup South America',bg:'Dc9afkCgWnV_0.jpg',ph:[{i:['Dc4KUgkCSXc_0','Dc4KUgkCSXc_1','Dc4KUgkCSXc_2','Dc4KUgkCSXc_3','Dc4KUgkCSXc_4','Dc4KUgkCSXc_5'],c:'Race Week'},{i:['Dc9afkCgWnV_0','Dc9afkCgWnV_1','Dc9afkCgWnV_2','Dc9afkCgWnV_3','Dc9afkCgWnV_4','Dc9afkCgWnV_5','Dc9afkCgWnV_6'],c:'Gran Rally de Chimborazo',n:'11 786'},{i:['DdF0IezHLZ-_0','DdF0IezHLZ-_1','DdF0IezHLZ-_2','DdF0IezHLZ-_3','DdF0IezHLZ-_4'],c:'Nuevo líder'}]},
@@ -390,7 +393,7 @@ let carT=null;function carStart(s){clearInterval(carT);const fls=[...s.querySele
 function tick(){if(!paused&&dur){prog.style.width=Math.min(100,(performance.now()-t0)/dur*100)+'%'}raf=requestAnimationFrame(tick)}
 function begin(withSound){if(started)return;started=true;sound=withSound;document.getElementById('start').remove();document.body.classList.add('run');
   if(withSound&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
-  show(0);tick()}
+  const v0=slides[0].querySelector('video');const go=()=>{if(i<0){show(0);tick()}};if(v0&&v0.readyState<3){v0.addEventListener('canplay',go,{once:true});setTimeout(go,6000)}else go()}
 document.getElementById('go').onclick=e=>{e.stopPropagation();begin(true)};
 document.getElementById('start').onclick=()=>begin(true);
 setTimeout(()=>begin(false),8000);
