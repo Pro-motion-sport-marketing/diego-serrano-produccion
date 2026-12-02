@@ -114,7 +114,7 @@ body:hover #hint{opacity:1}
 <div id="stage">
 
 <!-- 1 · Intro -->
-<section class="slide" data-d="13800">
+<section class="slide" data-d="13300">
   <video class="bg" src="media/intro.mp4" muted playsinline preload="auto"></video>
   <div class="shade" style="background:linear-gradient(90deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.45) 34%,rgba(10,10,10,0) 58%)"></div>
   <div class="logos"><img src="media/des-blanco.svg" alt="DES"><img class="mot" src="media/motul.png" alt="Motul"></div>
@@ -254,7 +254,7 @@ body:hover #hint{opacity:1}
   <video class="bg" src="media/activacion.mp4" muted playsinline preload="none"></video>
   <div class="shade"></div>
   <div class="t" style="left:130px;top:170px;width:820px">
-    <div class="a" style="display:flex;align-items:center;gap:34px"><img src="media/motul.png" alt="Motul" style="height:96px"><span style="font:800 54px Epic">+</span><img src="media/tedasa.png" alt="Tedasa" style="height:70px"></div>
+    <div class="a" style="display:flex;align-items:center;gap:34px"><img src="media/motul.png" alt="Motul" style="height:96px"><span style="font:800 54px Epic">+</span><img src="media/tedasa.png" alt="Tedasa" style="height:62px;filter:brightness(0) invert(1)"></div>
     <p class="h2 a2" style="margin-top:44px">Juntos en<br>cada fecha</p>
     <div class="a3" style="display:flex;gap:70px;margin-top:56px">
       <div><p class="num" style="font-size:104px">29 <span style="font-size:52px;color:var(--muted)">de 34</span></p><p class="lab">publicaciones con Motul</p></div>
@@ -365,7 +365,7 @@ const FECHAS=[
 ];
 function phoneHTML(list){return list.map((p,k)=>{const cls=['a2','a3','a4'][k]||'a4';let inner;
   if(p.v||p.V){const src=p.V?`media/${p.V}.mp4`:`${F(p.v)}.mp4`;inner=`<video src="${src}" poster="${src.replace('.mp4','.p.jpg')}" muted loop playsinline preload="none"></video><span class="tagph">Reel</span>`}
-  else{const imgs=p.i.map((x,j)=>`<img src="${F(x.endsWith('.jpg')?x:x+'.jpg')}" alt="" loading="lazy" class="${j?'':'on'}">`).join('');
+  else{const imgs=p.i.map((x,j)=>`<img src="${F(x.endsWith('.jpg')?x:x+'.jpg')}" alt="" class="${j?'':'on'}">`).join('');
        inner=`<div class="car">${imgs}</div><span class="tagph">${p.i.length>1?'Carrusel':'Foto'}</span>`+(p.i.length>1?`<div class="cdots">${p.i.map((_,j)=>`<b class="${j?'':'on'}"></b>`).join('')}</div>`:'')}
   return `<div class="${cls}"><div class="ph">${inner}</div><p class="phc">${p.n?`<b>${p.n}</b>`:''}${p.c}</p></div>`}).join('')}
 (function build(){const host=document.getElementById('fechas');let h=`<section class="slide fx" data-d="5500"><div class="bgb" style="background-image:url(${F('DXqEssyjcTY_0.jpg')})"></div><div class="t" style="left:0;right:0;top:330px;text-align:center"><p class="kick a">Temporada 2026</p><p class="h1 a2" style="margin-top:26px">Fecha a fecha</p><p class="p a3" style="margin-top:26px">Rally y circuitos · lo que pasó y cómo lo contamos</p></div></section>`;
@@ -373,6 +373,8 @@ function phoneHTML(list){return list.map((p,k)=>{const cls=['a2','a3','a4'][k]||
    <div class="left"><p class="date red a">${f.d}</p><p class="kick a2" style="margin-top:30px">${f.k}</p><p class="ev a2" style="margin-top:14px">${f.ev}</p><p class="res a3">${f.res}</p></div>
    <div class="phones">${phoneHTML(f.ph)}</div></section>`}
   host.outerHTML=h;
+  const fitEv=()=>document.querySelectorAll('.fx .ev').forEach(el=>{let f=96;el.style.fontSize='';const sl=el.closest('.slide');const was=sl.style.opacity;while(f>60&&el.scrollWidth>el.clientWidth+2){f-=4;el.style.fontSize=f+'px'}});
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(fitEv);
   document.querySelectorAll('.phones[data-ph]').forEach(el=>{el.innerHTML=phoneHTML(JSON.parse(el.dataset.ph));el.removeAttribute('data-ph')});
 })();
 const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],prog=document.getElementById('prog');
