@@ -32,7 +32,10 @@ body.run{cursor:none}
 .h2{font:800 112px/.95 Epic;letter-spacing:.005em;text-transform:uppercase}
 .h3{font:500 46px/1.2 Clash;letter-spacing:.06em;text-transform:uppercase}
 .p{font:400 30px/1.45 Clash;letter-spacing:.04em;color:rgba(255,250,245,.88)}
-.red{color:var(--rojo)}
+.red{background:var(--rojo);color:#fff;padding:.08em .26em .04em;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+span.red{display:inline-block;line-height:1.05}
+p.red{width:fit-content}
+.tl b.red{padding:.05em .25em}
 .bar{width:90px;height:6px;background:var(--rojo);margin:0 0 30px}
 .slide.on .a{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
 .slide.on .a2{animation:up .9s .35s cubic-bezier(.2,.7,.2,1) both}
@@ -80,6 +83,7 @@ body.run{cursor:none}
 #start p{color:var(--muted);font-size:20px;letter-spacing:.08em;text-align:center;max-width:620px;line-height:1.5;padding:0 16px}
 
 .mk{font-family:Mk;font-weight:700;text-transform:none;letter-spacing:.01em}
+.mk.red{padding:.02em .3em .12em}
 #prog{position:absolute;left:0;bottom:0;height:5px;background:var(--rojo);width:0;z-index:9}
 #hint{position:fixed;right:18px;bottom:14px;z-index:20;font:500 13px Clash;letter-spacing:.12em;color:rgba(255,255,255,.4);text-transform:uppercase;opacity:0;transition:opacity .4s}
 body:hover #hint{opacity:1}
