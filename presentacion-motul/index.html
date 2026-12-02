@@ -92,6 +92,12 @@ p.red{width:fit-content}
 .cdots b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
 .cdots b.on{background:#fff}
 .tagph{position:absolute;top:14px;left:14px;z-index:2;font:600 15px Clash;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:6px}
+.map text{font:600 26px Clash;letter-spacing:.06em;text-transform:uppercase;fill:#FFFAF5;paint-order:stroke;stroke:rgba(10,10,10,.85);stroke-width:6px}
+.pin{opacity:0}
+.slide.on .pin{animation:pin .6s cubic-bezier(.2,.8,.3,1.4) both}
+@keyframes pin{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:none}}
+.pulse{fill:rgba(230,30,50,.35);transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 /* inicio */
 #start{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(0,0,0,.82);cursor:pointer;font-family:Clash}
 #start button{font:600 30px Clash;letter-spacing:.18em;text-transform:uppercase;background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:24px 54px;cursor:pointer}
@@ -108,9 +114,9 @@ body:hover #hint{opacity:1}
 <div id="stage">
 
 <!-- 1 · Intro -->
-<section class="slide" data-d="9000">
-  <video class="bg" src="media/intro.mp4" muted loop playsinline preload="auto"></video>
-  <div class="shade"></div>
+<section class="slide" data-d="13800">
+  <video class="bg" src="media/intro.mp4" muted playsinline preload="auto"></video>
+  <div class="shade" style="background:linear-gradient(90deg,rgba(10,10,10,.82) 0%,rgba(10,10,10,.45) 34%,rgba(10,10,10,0) 58%)"></div>
   <div class="logos"><img src="media/des-blanco.svg" alt="DES"><img class="mot" src="media/motul.png" alt="Motul"></div>
   <div class="t" style="left:130px;bottom:170px">
     <p class="kick a">Temporada 2026 · Rueda de prensa</p>
@@ -144,7 +150,7 @@ body:hover #hint{opacity:1}
 
 <!-- 6 · Video resumen Guaranda -->
 <section class="slide" data-d="video" data-audio="1">
-  <video class="bg" src="media/resumen-guaranda.mp4" playsinline preload="auto"></video>
+  <video class="bg" src="media/resumen-guaranda.mp4" playsinline preload="none"></video>
   <div class="t a" style="left:80px;top:60px"><p class="kick" style="color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">Última válida · Guaranda 2026</p></div>
 </section>
 
@@ -243,33 +249,56 @@ body:hover #hint{opacity:1}
   </div>
 </section>
 
-<!-- 13 · Motul -->
-<section class="slide" data-d="12000">
-  <video class="bg" src="media/motul-arco.mp4" muted loop playsinline preload="auto"></video>
-  <div class="dark" style="background:rgba(10,10,10,.62)"></div>
-  <div class="t" style="left:130px;top:170px;width:700px">
-    <img class="a" src="media/motul.png" alt="Motul" style="height:120px">
-    <p class="h2 a2" style="margin-top:40px">En cada<br>kilómetro</p>
-    <p class="num a3" style="margin-top:50px">29 <span style="font-size:60px;color:var(--muted)">de 34</span></p>
-    <p class="lab a3">publicaciones de 2026 con Motul</p>
-    <p class="num a4" style="margin-top:46px;font-size:96px">13 574</p><p class="lab a4">reproducciones del reel de Motul Ecuador sobre Diego</p>
-  </div>
-  <div class="phones" style="right:150px;top:150px;gap:60px">
-    <div class="a2"><div class="ph"><video src="media/v-taxi.mp4" muted loop playsinline preload="auto"></video></div><p class="phc">El taxi de Don Paúl</p></div>
-    <div class="a3"><div class="ph"><video src="media/v-brasil.mp4" muted loop playsinline preload="auto"></video></div><p class="phc">Gran Premio de Brasil</p></div>
+<!-- 13 · Motul y Tedasa -->
+<section class="slide" data-d="15400">
+  <video class="bg" src="media/activacion.mp4" muted playsinline preload="none"></video>
+  <div class="shade"></div>
+  <div class="t" style="left:130px;top:170px;width:820px">
+    <div class="a" style="display:flex;align-items:center;gap:34px"><img src="media/motul.png" alt="Motul" style="height:96px"><span style="font:800 54px Epic">+</span><img src="media/tedasa.png" alt="Tedasa" style="height:70px"></div>
+    <p class="h2 a2" style="margin-top:44px">Juntos en<br>cada fecha</p>
+    <div class="a3" style="display:flex;gap:70px;margin-top:56px">
+      <div><p class="num" style="font-size:104px">29 <span style="font-size:52px;color:var(--muted)">de 34</span></p><p class="lab">publicaciones con Motul</p></div>
+      <div><p class="num" style="font-size:104px">13 574</p><p class="lab">reproducciones · reel de Motul Ecuador</p></div>
+    </div>
   </div>
 </section>
 
-<!-- Más allá de la pista -->
-<section class="slide fx" data-d="11000">
-  <div class="bgb" style="background-image:url(media/f/DcWHy8rHGvn_0.jpg)"></div>
-  <div class="left"><p class="kick a">Marcas en la historia</p><p class="ev a2">Más allá<br>de la pista</p><p class="res a3">Contenido que la gente comparte</p></div>
-  <div class="phones" data-ph='[{"v":"r-DZJGqT4tGm9","c":"Specialized en el desierto","n":"11 910"},{"v":"r-DdaCztZRjxQ","c":"Mirasol Chevrolet · D-Max"},{"i":["DcWHy8rHGvn_0","DcWHy8rHGvn_1","DcWHy8rHGvn_2"],"c":"Comunicado WRC Chile","n":"12 546"}]'></div>
+<!-- 13b · Mapa -->
+<section class="slide" data-d="11000">
+  <div class="t" style="left:130px;top:250px;width:760px">
+    <p class="kick a">Motul + Tedasa · 2026</p>
+    <p class="h2 a2" style="margin-top:22px">De punta a punta<br>del país</p>
+    <div class="a3" style="display:flex;gap:70px;margin-top:60px">
+      <div><p class="num">12</p><p class="lab">destinos</p></div>
+      <div><p class="num">12</p><p class="lab">fines de semana de carrera</p></div>
+    </div>
+    <p class="p a4" style="margin-top:46px">Y el salto internacional: el Gran Premio de Brasil con Motul y Tedasa.</p>
+  </div>
+  <svg class="map" viewBox="-40 -20 800 800" style="position:absolute;right:90px;top:40px;width:1000px;height:1000px">
+    <path d="M115.5,525.7 L113.4,526.0 L112.8,525.9 L107.8,524.6 L107.2,524.4 L106.6,524.2 L106.4,523.7 L106.2,523.1 L107.2,506.4 L107.3,504.9 L107.6,503.6 L108.1,502.5 L110.1,498.2 L113.7,490.9 L114.0,490.5 L127.6,484.9 L128.2,484.7 L133.3,483.6 L135.4,483.5 L137.5,483.9 L148.8,490.0 L148.9,490.5 L147.9,492.8 L146.9,494.3 L146.0,495.1 L123.5,509.1 L126.2,515.7 L126.2,516.4 L126.1,517.1 L124.9,521.5 L124.7,522.1 L124.2,523.1 L123.7,523.5 L123.2,523.7 L115.5,525.7Z M156.2,481.2 L154.2,481.5 L151.6,480.9 L151.1,480.6 L150.8,480.1 L150.7,479.5 L150.7,478.7 L151.3,475.2 L151.5,473.9 L154.2,461.3 L154.5,461.4 L154.8,461.9 L155.9,463.8 L157.2,466.4 L157.9,468.1 L158.2,470.0 L157.4,479.9 L157.2,480.7 L156.2,481.2Z M262.5,40.9 L257.4,41.4 L256.8,41.2 L255.8,40.6 L252.8,37.4 L252.6,36.9 L252.6,36.2 L254.0,34.4 L255.3,32.6 L256.5,31.5 L263.1,26.5 L263.6,26.3 L264.1,27.3 L264.4,29.3 L264.5,31.2 L264.5,37.6 L263.7,39.9 L263.1,40.9 L262.5,40.9Z M299.3,40.5 L302.9,45.5 L304.9,44.4 L305.6,44.2 L312.9,45.6 L313.4,45.9 L313.9,46.2 L314.5,47.1 L314.9,48.2 L316.2,50.1 L316.9,51.0 L326.0,59.7 L327.3,60.8 L329.1,62.1 L331.3,63.0 L331.9,63.2 L334.7,63.6 L337.9,64.4 L339.5,65.0 L340.8,66.0 L347.1,71.4 L354.8,77.0 L356.7,78.2 L359.2,78.9 L362.8,79.3 L364.3,79.4 L366.9,78.9 L367.7,78.9 L375.3,82.2 L379.9,87.4 L381.3,88.3 L383.1,88.9 L384.9,89.5 L388.5,89.8 L391.6,87.9 L393.3,87.2 L400.0,85.5 L401.4,85.4 L402.7,85.6 L403.2,85.9 L404.1,86.5 L406.7,89.1 L406.6,90.3 L406.0,92.9 L406.2,95.7 L406.4,97.0 L407.0,98.0 L408.5,99.6 L410.3,100.9 L415.4,103.7 L417.1,105.1 L419.8,107.1 L421.1,107.2 L422.5,107.1 L423.5,106.5 L424.7,106.2 L426.0,105.9 L427.3,106.2 L428.4,106.7 L429.2,107.4 L430.0,108.2 L431.0,110.3 L431.2,111.6 L431.0,114.5 L430.6,115.7 L430.1,118.4 L430.1,119.8 L430.3,121.1 L432.9,133.3 L433.3,134.6 L434.0,135.4 L438.4,137.9 L445.6,140.1 L446.8,140.5 L456.8,143.4 L459.3,143.5 L460.6,143.5 L472.8,140.7 L477.3,146.3 L478.6,147.2 L495.7,154.0 L497.0,154.4 L498.2,154.5 L503.6,154.1 L508.3,153.3 L513.3,152.2 L513.3,151.1 L513.9,149.7 L515.0,149.1 L525.9,151.8 L527.1,152.4 L529.1,154.8 L530.1,155.8 L531.1,156.3 L532.3,156.6 L533.6,156.8 L534.8,156.5 L545.2,153.5 L549.9,150.7 L550.7,137.0 L568.8,136.6 L580.0,139.4 L591.8,142.9 L592.5,143.5 L593.9,145.2 L599.0,152.4 L606.7,163.0 L623.5,175.8 L624.8,176.6 L626.3,177.3 L627.7,177.6 L629.0,177.5 L631.3,176.7 L632.4,176.5 L644.5,177.3 L646.4,178.5 L651.9,182.4 L661.6,188.2 L665.1,189.6 L666.3,189.8 L670.7,190.2 L672.0,190.6 L674.1,191.5 L676.2,192.6 L677.9,193.6 L678.7,195.1 L676.4,196.8 L672.0,198.5 L670.7,198.8 L663.4,200.2 L662.0,200.1 L657.3,198.4 L655.5,197.2 L652.9,195.0 L651.7,194.6 L650.3,194.4 L641.7,193.4 L640.4,193.6 L639.4,193.8 L639.6,200.6 L639.6,201.1 L639.7,201.4 L640.0,201.6 L640.7,201.7 L645.4,201.8 L646.1,201.9 L646.7,202.1 L655.8,207.2 L656.5,208.0 L657.0,209.0 L658.1,212.5 L658.8,215.0 L660.0,219.8 L659.9,221.4 L660.1,222.0 L661.6,225.1 L663.6,228.4 L664.5,229.8 L666.8,232.2 L669.7,234.4 L671.5,234.1 L672.2,234.0 L672.8,234.2 L673.3,234.5 L681.4,240.8 L683.2,244.4 L683.5,244.9 L683.5,245.6 L683.4,251.8 L683.3,252.5 L682.7,253.5 L682.3,253.9 L680.8,254.8 L679.7,255.3 L679.0,255.9 L677.9,264.4 L681.3,273.9 L686.6,290.4 L686.7,291.0 L686.6,292.2 L674.2,292.8 L672.9,292.5 L670.6,291.6 L669.8,290.9 L668.2,289.3 L665.3,286.2 L661.9,299.2 L660.5,304.6 L658.5,312.3 L656.0,322.4 L647.9,353.2 L647.3,355.5 L646.2,356.8 L644.0,358.0 L639.5,362.6 L628.9,375.2 L621.8,383.6 L599.3,410.2 L588.2,423.2 L550.4,451.5 L520.9,473.3 L492.9,482.8 L477.0,488.3 L456.2,495.4 L431.5,503.8 L390.8,517.6 L389.0,518.2 L383.6,520.0 L383.1,520.3 L375.8,526.3 L364.2,538.3 L363.5,539.1 L363.1,539.6 L362.3,541.1 L359.5,546.2 L354.0,552.9 L353.7,553.3 L351.0,555.2 L347.0,557.4 L344.8,559.2 L343.6,560.3 L342.7,561.7 L342.2,563.7 L342.7,564.8 L343.6,566.2 L344.3,567.0 L344.9,567.3 L345.3,567.6 L346.2,568.3 L346.9,569.1 L347.2,569.6 L347.8,571.4 L347.8,572.8 L347.7,573.4 L347.2,574.6 L346.4,575.4 L340.6,580.6 L340.1,580.8 L339.4,581.0 L338.6,580.9 L338.1,580.7 L337.9,580.4 L338.2,573.8 L338.2,572.3 L337.9,571.1 L337.3,570.1 L337.0,569.6 L336.6,569.2 L335.7,568.5 L334.6,568.1 L333.0,568.0 L332.3,568.1 L330.3,568.5 L328.5,569.7 L327.5,571.1 L326.8,573.6 L325.1,579.9 L324.8,581.2 L324.7,582.7 L324.7,583.4 L325.0,585.3 L325.1,586.7 L325.1,587.5 L324.5,593.3 L324.4,594.0 L322.6,602.5 L321.7,605.6 L321.0,607.3 L320.0,609.4 L319.4,610.3 L318.9,610.9 L313.7,616.2 L306.2,625.3 L305.1,627.5 L303.9,631.8 L303.5,633.8 L303.4,635.3 L303.6,637.4 L303.5,640.5 L303.2,643.5 L302.5,646.1 L294.0,666.0 L293.2,667.6 L292.1,668.9 L291.7,669.3 L291.2,669.5 L290.1,670.1 L290.0,673.8 L290.2,676.1 L290.4,677.2 L291.6,682.3 L292.1,682.6 L292.6,682.7 L292.7,682.8 L292.6,688.9 L291.1,696.8 L290.8,698.1 L290.6,698.7 L290.3,699.1 L289.0,700.2 L288.5,700.5 L285.8,701.6 L285.1,701.7 L283.3,702.3 L279.2,703.7 L276.5,704.9 L273.6,706.7 L271.7,708.0 L269.0,709.9 L268.2,710.6 L266.7,712.0 L263.2,716.5 L262.1,718.5 L261.8,719.1 L261.7,719.8 L261.6,722.1 L261.8,724.2 L261.9,724.8 L260.7,733.7 L251.2,745.5 L248.3,748.2 L246.2,749.7 L245.5,748.8 L244.6,748.1 L242.7,746.9 L240.8,745.6 L240.2,745.4 L231.4,744.6 L229.1,744.4 L225.8,744.6 L220.3,744.8 L219.1,744.5 L210.5,735.7 L202.7,727.8 L202.0,727.0 L201.4,726.0 L201.1,725.4 L201.0,724.8 L200.6,722.2 L193.6,706.2 L193.1,705.0 L192.6,702.5 L192.7,701.0 L193.0,700.5 L190.6,694.3 L181.9,686.5 L180.5,685.5 L179.4,684.9 L177.9,684.3 L176.4,684.3 L175.2,684.7 L172.4,685.8 L172.0,687.0 L171.1,687.7 L170.5,687.8 L163.2,689.8 L161.9,690.0 L160.5,690.0 L159.1,689.7 L157.9,689.3 L138.0,677.5 L135.5,676.0 L134.2,675.0 L131.1,671.7 L130.8,671.2 L129.2,669.6 L128.3,668.9 L122.3,667.5 L118.4,668.2 L117.9,668.5 L117.5,668.9 L116.9,670.7 L116.6,671.2 L116.0,672.1 L111.7,676.6 L107.6,680.3 L100.1,686.1 L98.6,687.0 L97.1,687.8 L96.0,688.3 L92.9,689.5 L90.7,688.7 L84.9,685.7 L84.0,685.0 L82.9,683.8 L82.5,682.7 L82.3,682.0 L82.3,681.4 L82.4,679.9 L82.8,678.7 L88.1,671.2 L88.4,670.8 L91.1,668.0 L92.7,666.4 L93.4,665.5 L94.1,664.7 L98.6,658.9 L99.2,657.8 L99.1,657.5 L97.7,657.2 L94.8,657.4 L92.8,657.7 L91.7,658.2 L91.3,658.6 L90.4,659.2 L88.9,660.1 L87.7,660.5 L87.0,660.5 L86.3,660.4 L85.2,659.9 L84.9,659.5 L83.9,658.0 L82.7,656.1 L82.5,655.5 L82.4,654.1 L82.2,648.2 L80.2,641.5 L80.1,640.9 L84.1,633.7 L84.5,633.4 L89.1,632.8 L89.8,632.7 L92.7,632.8 L93.4,632.9 L96.9,634.2 L97.4,634.4 L98.4,635.1 L99.4,636.4 L100.0,636.6 L100.7,636.7 L101.4,636.7 L102.4,636.1 L104.2,634.8 L117.6,624.2 L120.1,622.1 L117.8,619.7 L117.1,618.8 L113.4,605.6 L113.9,603.1 L114.1,595.1 L114.0,592.9 L113.3,589.4 L110.7,578.2 L108.6,569.5 L108.1,569.2 L107.6,568.9 L98.6,565.0 L100.6,562.6 L104.3,559.0 L105.6,559.0 L106.4,559.8 L107.0,560.6 L107.9,561.3 L121.3,559.8 L135.3,551.5 L142.1,546.0 L142.9,545.2 L143.7,544.3 L144.0,543.1 L144.2,541.7 L144.5,538.8 L146.4,532.7 L146.9,531.5 L147.6,530.7 L150.1,528.5 L151.0,526.2 L151.7,523.9 L153.8,511.9 L157.0,499.5 L162.8,483.1 L163.4,482.1 L164.9,480.5 L167.5,478.5 L168.4,477.7 L169.0,476.7 L169.1,475.4 L169.3,470.7 L169.3,469.6 L168.9,468.5 L166.5,463.3 L164.1,463.9 L162.7,463.9 L161.8,463.2 L161.1,462.3 L160.5,461.4 L155.7,452.2 L155.4,451.1 L155.6,449.5 L156.7,443.3 L156.0,432.6 L155.6,431.5 L155.1,430.4 L154.4,429.6 L159.6,417.0 L163.8,412.5 L165.0,410.5 L164.8,409.4 L158.4,412.2 L157.5,412.9 L151.5,418.0 L150.8,418.9 L150.4,420.0 L149.7,422.6 L149.1,426.5 L148.9,429.3 L148.8,430.9 L148.9,432.3 L150.1,434.2 L150.9,435.0 L152.4,436.7 L152.9,437.6 L153.3,438.8 L153.4,440.2 L153.1,452.5 L152.7,456.9 L150.3,468.9 L149.2,471.0 L148.6,471.8 L146.9,473.4 L146.1,474.1 L145.1,474.6 L140.7,476.5 L137.4,477.8 L132.3,475.8 L131.4,475.2 L130.6,474.4 L130.0,472.4 L134.4,456.7 L136.7,449.4 L137.5,448.8 L140.0,448.2 L140.8,447.4 L142.8,444.7 L143.3,443.6 L142.3,443.9 L136.0,446.0 L135.1,446.7 L134.3,447.5 L133.8,448.5 L130.9,455.1 L129.2,459.8 L125.9,466.1 L125.3,467.0 L117.8,475.0 L112.8,479.4 L109.2,491.2 L108.3,491.9 L104.4,490.9 L102.0,490.2 L85.4,480.2 L84.5,479.5 L72.4,466.5 L66.8,459.6 L66.0,458.8 L61.7,455.2 L59.9,453.7 L58.9,453.1 L54.3,451.6 L52.9,451.3 L48.7,451.7 L47.2,451.6 L46.0,451.2 L44.0,450.0 L35.6,444.7 L25.8,433.0 L25.6,429.3 L30.9,432.0 L32.2,431.7 L39.6,428.2 L46.9,423.1 L47.8,422.3 L48.5,421.5 L49.9,419.7 L51.0,417.7 L51.4,416.5 L53.7,402.0 L53.9,400.6 L53.8,399.2 L53.5,398.0 L48.9,381.3 L47.5,378.1 L43.6,371.8 L40.5,365.1 L39.6,362.9 L39.6,362.2 L39.7,361.6 L40.6,358.5 L43.4,351.5 L44.7,348.9 L45.0,348.6 L46.4,348.5 L47.0,348.3 L47.7,347.5 L48.0,346.1 L51.0,333.0 L51.0,332.3 L50.6,331.2 L50.2,330.7 L44.8,322.9 L40.1,316.8 L35.9,310.9 L35.3,310.0 L35.1,309.4 L32.8,301.8 L32.6,301.2 L32.8,299.7 L33.2,298.5 L41.4,287.1 L41.8,286.7 L42.5,286.6 L50.8,285.9 L52.2,285.9 L55.3,286.8 L56.8,286.8 L66.4,286.7 L67.0,286.6 L71.2,283.7 L71.7,283.4 L72.3,282.4 L76.3,275.4 L76.7,274.2 L76.7,273.5 L76.9,268.9 L77.4,265.5 L77.8,264.3 L80.3,258.8 L80.5,258.3 L87.1,246.7 L87.4,246.3 L88.3,245.7 L89.1,245.7 L89.7,246.0 L90.2,246.9 L90.4,247.5 L90.4,249.8 L90.5,250.4 L90.7,250.9 L91.3,251.9 L92.7,252.9 L93.8,253.3 L95.2,253.6 L98.8,253.7 L106.8,252.9 L107.3,252.6 L107.1,252.1 L106.8,251.7 L105.4,251.4 L101.7,251.3 L99.6,251.5 L98.1,251.5 L95.2,251.1 L94.3,250.6 L91.6,246.2 L89.3,242.3 L81.7,229.1 L81.4,228.6 L80.7,227.1 L80.2,225.3 L80.1,223.9 L80.1,223.2 L80.4,222.6 L94.6,206.4 L95.4,205.7 L98.7,202.7 L105.0,199.2 L105.6,199.0 L107.1,199.0 L109.0,197.9 L109.4,197.6 L111.1,196.1 L121.0,185.9 L122.5,184.2 L124.7,181.5 L129.6,174.9 L129.9,174.4 L132.4,166.7 L133.1,163.3 L133.2,161.8 L133.1,157.4 L132.9,155.4 L132.6,154.1 L132.4,151.4 L132.5,148.3 L132.9,141.6 L133.1,140.9 L133.6,140.8 L137.3,142.6 L137.7,142.2 L138.0,141.7 L138.6,139.9 L138.4,138.6 L137.6,137.3 L136.9,136.5 L136.0,135.7 L135.3,134.9 L134.4,133.5 L133.4,131.9 L133.0,130.8 L132.9,130.2 L132.2,126.5 L132.1,125.8 L132.3,125.2 L133.6,123.4 L135.1,121.7 L135.6,120.7 L136.0,119.5 L135.8,117.4 L135.4,115.5 L135.0,114.4 L133.6,111.3 L132.4,109.4 L131.5,108.7 L130.2,108.4 L128.0,108.2 L127.5,107.9 L127.2,107.5 L125.6,105.2 L125.1,104.2 L125.6,96.3 L125.7,94.9 L126.5,93.4 L130.9,87.5 L131.3,87.2 L132.7,87.0 L133.4,87.1 L136.5,88.0 L140.7,87.7 L141.3,87.6 L153.4,83.0 L155.3,81.8 L158.4,79.6 L159.7,78.5 L160.9,77.4 L163.2,75.0 L164.5,74.0 L166.3,72.7 L167.7,71.8 L168.2,71.6 L176.6,68.4 L177.2,68.3 L181.7,69.1 L185.3,69.5 L186.8,69.5 L188.2,69.4 L188.8,69.3 L189.9,68.9 L190.8,68.3 L196.2,64.3 L197.8,62.8 L199.0,61.7 L200.6,60.2 L201.6,59.6 L202.2,59.5 L215.8,58.7 L219.6,58.8 L222.7,59.0 L223.4,59.2 L224.9,59.1 L228.8,58.7 L232.0,58.0 L233.9,56.8 L234.8,56.2 L236.0,55.1 L238.3,52.8 L243.3,46.8 L252.5,48.5 L261.1,41.8 L265.2,41.0 L266.9,29.7 L272.1,19.4 L274.3,18.4 L289.5,35.7 L291.9,37.2 L294.7,38.3 L299.3,40.5Z " fill="rgba(255,250,245,.06)" stroke="rgba(255,250,245,.75)" stroke-width="2.5" stroke-linejoin="round"/>
+    <g class="pin" style="animation-delay:0.60s"><circle cx="244.4" cy="560.4" r="22" class="pulse"/><circle cx="244.4" cy="560.4" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="226.4" y="568.4" text-anchor="end">Nabón</text></g><g class="pin" style="animation-delay:0.92s"><circle cx="252.5" cy="510.4" r="22" class="pulse"/><circle cx="252.5" cy="510.4" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="234.5" y="520.4" text-anchor="end">Cuenca</text></g><g class="pin" style="animation-delay:1.24s"><circle cx="280.0" cy="496.8" r="22" class="pulse"/><circle cx="280.0" cy="496.8" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="298.0" y="492.8" text-anchor="start">Paute</text></g><g class="pin" style="animation-delay:1.56s"><circle cx="296.1" cy="322.1" r="22" class="pulse"/><circle cx="296.1" cy="322.1" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="314.1" y="328.1" text-anchor="start">Ambato</text></g><g class="pin" style="animation-delay:1.88s"><circle cx="399.3" cy="89.6" r="22" class="pulse"/><circle cx="399.3" cy="89.6" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="417.3" y="95.6" text-anchor="start">Tulcán</text></g><g class="pin" style="animation-delay:2.20s"><circle cx="277.7" cy="509.3" r="22" class="pulse"/><circle cx="277.7" cy="509.3" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="295.7" y="527.3" text-anchor="start">Gualaceo</text></g><g class="pin" style="animation-delay:2.52s"><circle cx="353.4" cy="141.8" r="22" class="pulse"/><circle cx="353.4" cy="141.8" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="371.4" y="147.8" text-anchor="start">Imbabura</text></g><g class="pin" style="animation-delay:2.84s"><circle cx="259.3" cy="471.9" r="22" class="pulse"/><circle cx="259.3" cy="471.9" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="241.3" y="477.9" text-anchor="end">Cañar</text></g><g class="pin" style="animation-delay:3.16s"><circle cx="27.5" cy="432.2" r="22" class="pulse"/><circle cx="27.5" cy="432.2" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="45.5" y="420.2" text-anchor="start">Salinas</text></g><g class="pin" style="animation-delay:3.48s"><circle cx="292.6" cy="370.9" r="22" class="pulse"/><circle cx="292.6" cy="370.9" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="310.6" y="384.9" text-anchor="start">Chimborazo</text></g><g class="pin" style="animation-delay:3.80s"><circle cx="280.0" cy="615.9" r="22" class="pulse"/><circle cx="280.0" cy="615.9" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="298.0" y="623.9" text-anchor="start">Yantzaza</text></g><g class="pin" style="animation-delay:4.12s"><circle cx="252.5" cy="361.9" r="22" class="pulse"/><circle cx="252.5" cy="361.9" r="9" fill="#E61E32" stroke="#fff" stroke-width="3"/><text x="234.5" y="367.9" text-anchor="end">Guaranda</text></g>
+  </svg>
 </section>
+
+<!-- 13c · Activaciones -->
+<section class="slide fx" data-d="12000">
+  <div class="bgb" style="background-image:url(media/f/mo-DY4sfRIAEmD.jpg)"></div>
+  <div class="left"><p class="kick a">Motul + Tedasa</p><p class="ev a2">Activaciones</p>
+    <ul class="list a3" style="font-size:30px;line-height:1.7;margin-top:30px"><li>Rueda de prensa de lanzamiento</li><li>Carpa en el parque de asistencia</li><li>Arco Motul en la llegada</li><li>Premios para la afición</li></ul></div>
+  <div class="phones" data-ph='[{"v":"r-DU9lndZDctm","c":"Lanzamiento de temporada"},{"v":"r-DXhtYALCblH","c":"Día de fiesta Motul en Gualaceo"},{"i":["mo-DXhbfChje_M","mo-DXiH0F_jenK","mo-DXkoPAmDYId","mo-DY4sfRIAEmD","mo-DZF5PBKkV-h","mo-DaIezGVxb6a","mo-DXkcmR9kVQy"],"c":"Así lo contó Motul Ecuador","n":"13 574"}]'></div>
+</section>
+
+<!-- 13d · Dinámicas -->
+<section class="slide fx" data-d="13000">
+  <div class="bgb" style="background-image:url(media/v-taxi.p.jpg)"></div>
+  <div class="left"><p class="kick a">Motul + Tedasa</p><p class="ev a2">Dinámicas con la afición</p><p class="res a3">La gente no solo mira: participa</p></div>
+  <div class="phones" data-ph='[{"V":"v-taxi","c":"El taxi de Don Paúl","n":"8 547"},{"v":"r-concurso","c":"Concurso de pronóstico · Ambato"},{"V":"v-brasil","c":"Gran Premio de Brasil"}]'></div>
+</section>
+
 
 <!-- 14 · Redes 2025 -->
 <section class="slide" data-d="9000">
-  <video class="bg" src="media/aficion.mp4" muted loop playsinline preload="auto"></video>
+  <video class="bg" src="media/aficion.mp4" muted loop playsinline preload="none"></video>
   <div class="dark" style="background:rgba(10,10,10,.7)"></div>
   <div class="t" style="left:0;right:0;top:190px;text-align:center"><p class="kick a">Redes · Instagram, Facebook y TikTok · 2025</p><p class="h2 a2" style="margin-top:20px">La afición <span class="mk red">también corre</span></p></div>
   <div class="t" style="left:90px;right:90px;top:560px;display:flex;justify-content:space-between;text-align:center;gap:40px">
@@ -304,7 +333,7 @@ body:hover #hint{opacity:1}
 
 <!-- 18 · Cierre -->
 <section class="slide" data-d="9000">
-  <video class="bg" src="media/noche.mp4" muted loop playsinline preload="auto"></video>
+  <video class="bg" src="media/noche.mp4" muted loop playsinline preload="none"></video>
   <div class="dark" style="background:rgba(10,10,10,.55)"></div>
   <div class="t" style="left:0;right:0;top:290px;text-align:center">
     <img class="a" src="media/des-blanco.svg" alt="DES" style="height:110px">
@@ -335,7 +364,7 @@ const FECHAS=[
  {d:'20–21 nov',k:'Nacional de Rally · final',ev:'Rally Guaranda',res:'1.º en RC4 · campeones nacionales',bg:'gq-09809.jpg',ph:[{v:'r-guaranda',c:'Última válida'},{i:['gq-09809','gq-09896','gq-09765','gq-09793','gq-09800','gq-09935'],c:'Campeones'},{i:['pub-01','pub-02','pub-08','pub-09','pub-10','pub-13'],c:'El post del título'}]}
 ];
 function phoneHTML(list){return list.map((p,k)=>{const cls=['a2','a3','a4'][k]||'a4';let inner;
-  if(p.v){inner=`<video src="${F(p.v)}.mp4" muted loop playsinline preload="metadata"></video><span class="tagph">Reel</span>`}
+  if(p.v||p.V){const src=p.V?`media/${p.V}.mp4`:`${F(p.v)}.mp4`;inner=`<video src="${src}" poster="${src.replace('.mp4','.p.jpg')}" muted loop playsinline preload="none"></video><span class="tagph">Reel</span>`}
   else{const imgs=p.i.map((x,j)=>`<img src="${F(x.endsWith('.jpg')?x:x+'.jpg')}" alt="" loading="lazy" class="${j?'':'on'}">`).join('');
        inner=`<div class="car">${imgs}</div><span class="tagph">${p.i.length>1?'Carrusel':'Foto'}</span>`+(p.i.length>1?`<div class="cdots">${p.i.map((_,j)=>`<b class="${j?'':'on'}"></b>`).join('')}</div>`:'')}
   return `<div class="${cls}"><div class="ph">${inner}</div><p class="phc">${p.n?`<b>${p.n}</b>`:''}${p.c}</p></div>`}).join('')}
@@ -349,6 +378,8 @@ function phoneHTML(list){return list.map((p,k)=>{const cls=['a2','a3','a4'][k]||
 const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],prog=document.getElementById('prog');
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`}
 addEventListener('resize',fit);fit();
+document.querySelectorAll('video').forEach(v=>{if(!v.getAttribute('poster'))v.poster=v.getAttribute('src').replace('.mp4','.p.jpg')});
+function warm(n){for(let k=0;k<3;k++){vids(slides[(n+k)%slides.length]).forEach(v=>{if(v.preload!=='auto'){v.preload='auto';v.load()}})}}
 let i=-1,timer=null,t0=0,dur=0,paused=false,sound=false,started=false,raf;
 function vids(s){return [...s.querySelectorAll('video')]}
 function count(s){s.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,st=performance.now();const f=now=>{const k=Math.min(1,(now-st)/1800),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString('es-EC').replace(/[.,]/g,' ');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
@@ -358,8 +389,7 @@ function show(n){
   s.querySelectorAll('.a,.a2,.a3,.a4,.a5,.kb,img.bg').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
   s.classList.add('on');count(s);carStart(s);
   vids(s).forEach(v=>{v.currentTime=0;v.muted=!(sound&&s.dataset.audio);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})});
-  // precarga la siguiente
-  vids(slides[(i+1)%slides.length]).forEach(v=>{if(v.preload!=='auto')v.preload='auto'});
+  warm(i);
   clearTimeout(timer);
   if(s.dataset.d==='video'){const v=s.querySelector('video');dur=(v.duration&&isFinite(v.duration)?v.duration*1000:52000);v.onended=()=>{if(!paused)show(i+1)};timer=setTimeout(()=>{if(!paused)show(i+1)},dur+1500)}
   else{dur=+s.dataset.d;timer=setTimeout(()=>{if(!paused)show(i+1)},dur)}
