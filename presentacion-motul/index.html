@@ -100,9 +100,9 @@ p.red{width:fit-content}
 @keyframes pulse{0%{transform:scale(.4);opacity:1}100%{transform:scale(1.6);opacity:0}}
 
 /* carrusel 3D estilo web Pro Motion */
-.flow{position:absolute;left:760px;right:0;top:0;bottom:0;perspective:1600px}
-.flow .fi{--w:470px;position:absolute;left:50%;top:46%;width:var(--w);aspect-ratio:4/5;background:#000;overflow:hidden;border-radius:10px;
-  transform:translate(-50%,-50%) translateX(calc(var(--d)*var(--w)*.78)) rotateY(calc(var(--d)*-26deg)) scale(calc(1 - var(--ad)*.17));
+.flow{position:absolute;left:800px;right:0;top:0;bottom:0;perspective:1600px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 92%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 92%,transparent 100%)}
+.flow .fi{--w:440px;position:absolute;left:50%;top:46%;width:var(--w);aspect-ratio:4/5;background:#000;overflow:hidden;border-radius:10px;
+  transform:translate(-50%,-50%) translateX(calc(var(--d)*var(--w)*.66)) rotateY(calc(var(--d)*-26deg)) scale(calc(1 - var(--ad)*.17));
   transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .5s,filter .5s;filter:brightness(calc(1 - var(--ad)*.38));box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .flow .fi img{width:100%;height:100%;object-fit:cover}
 .flow .fi[data-d="0"]{outline:5px solid var(--rojo);outline-offset:-5px}
@@ -370,7 +370,7 @@ const stage=document.getElementById('stage'),slides=[...document.querySelectorAl
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`}
 addEventListener('resize',fit);fit();
 document.querySelectorAll('video').forEach(v=>{if(!v.getAttribute('poster'))v.poster=v.getAttribute('src').replace('.mp4','.p.jpg')});
-function warm(n){for(let k=0;k<3;k++){vids(slides[(n+k)%slides.length]).forEach(v=>{if(v.preload!=='auto'){v.preload='auto';v.load()}})}}
+function warm(n){for(let k=0;k<3;k++){slides[(n+k)%slides.length].querySelectorAll('img').forEach(im=>{if(im.decode)im.decode().catch(()=>{})});vids(slides[(n+k)%slides.length]).forEach(v=>{if(v.preload!=='auto'){v.preload='auto';v.load()}})}}
 let i=-1,timer=null,t0=0,dur=0,paused=false,sound=false,started=false,raf;
 function vids(s){return [...s.querySelectorAll('video')]}
 function count(s){s.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,st=performance.now();const f=now=>{const k=Math.min(1,(now-st)/1800),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString('es-EC').replace(/[.,]/g,' ');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
