@@ -77,6 +77,21 @@ p.red{width:fit-content}
 .mosaic div{overflow:hidden}
 .mosaic img{width:100%;height:100%;object-fit:cover}
 .mosaic div:first-child{grid-row:span 2}
+
+/* fecha a fecha */
+.fx .bgb{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(46px) brightness(.3) saturate(1.15)}
+.fx .left{position:absolute;left:110px;top:0;bottom:0;width:640px;display:flex;flex-direction:column;justify-content:center}
+.fx .date{font:800 40px/1 Epic;letter-spacing:.02em;text-transform:uppercase}
+.fx .ev{font:800 96px/.95 Epic;text-transform:uppercase;margin:34px 0 18px}
+.fx .res{font:500 36px/1.3 Clash;letter-spacing:.04em;text-transform:uppercase;border-left:6px solid var(--rojo);padding:6px 0 6px 24px;margin-top:34px}
+.fx .phones{right:100px;top:50%;transform:translateY(-50%);align-items:flex-start}
+.car{position:relative;width:100%;height:100%}
+.car img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s ease}
+.car img.on{opacity:1}
+.cdots{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;gap:6px;z-index:2}
+.cdots b{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.45)}
+.cdots b.on{background:#fff}
+.tagph{position:absolute;top:14px;left:14px;z-index:2;font:600 15px Clash;letter-spacing:.14em;text-transform:uppercase;background:rgba(0,0,0,.55);padding:6px 10px;border-radius:6px}
 /* inicio */
 #start{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(0,0,0,.82);cursor:pointer;font-family:Clash}
 #start button{font:600 30px Clash;letter-spacing:.18em;text-transform:uppercase;background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:24px 54px;cursor:pointer}
@@ -124,6 +139,15 @@ body:hover #hint{opacity:1}
   <div style="position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--rojo)"></div>
 </section>
 
+<!-- FECHA A FECHA (se arma con JS) -->
+<div id="fechas"></div>
+
+<!-- 6 · Video resumen Guaranda -->
+<section class="slide" data-d="video" data-audio="1">
+  <video class="bg" src="media/resumen-guaranda.mp4" playsinline preload="auto"></video>
+  <div class="t a" style="left:80px;top:60px"><p class="kick" style="color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">Última válida · Guaranda 2026</p></div>
+</section>
+
 <!-- 4 · Rally 2026 -->
 <section class="slide" data-d="9000">
   <img class="bg" src="media/r-nabon.jpg" alt="" style="object-position:50% 40%">
@@ -152,11 +176,6 @@ body:hover #hint{opacity:1}
   </div>
 </section>
 
-<!-- 6 · Video resumen Guaranda -->
-<section class="slide" data-d="video" data-audio="1">
-  <video class="bg" src="media/resumen-guaranda.mp4" playsinline preload="auto"></video>
-  <div class="t a" style="left:80px;top:60px"><p class="kick" style="color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">Última válida · Guaranda 2026</p></div>
-</section>
 
 <!-- 7 · El camino -->
 <section class="slide" data-d="6500">
@@ -233,11 +252,19 @@ body:hover #hint{opacity:1}
     <p class="h2 a2" style="margin-top:40px">En cada<br>kilómetro</p>
     <p class="num a3" style="margin-top:50px">29 <span style="font-size:60px;color:var(--muted)">de 34</span></p>
     <p class="lab a3">publicaciones de 2026 con Motul</p>
+    <p class="num a4" style="margin-top:46px;font-size:96px">13 574</p><p class="lab a4">reproducciones del reel de Motul Ecuador sobre Diego</p>
   </div>
   <div class="phones" style="right:150px;top:150px;gap:60px">
     <div class="a2"><div class="ph"><video src="media/v-taxi.mp4" muted loop playsinline preload="auto"></video></div><p class="phc">El taxi de Don Paúl</p></div>
     <div class="a3"><div class="ph"><video src="media/v-brasil.mp4" muted loop playsinline preload="auto"></video></div><p class="phc">Gran Premio de Brasil</p></div>
   </div>
+</section>
+
+<!-- Más allá de la pista -->
+<section class="slide fx" data-d="11000">
+  <div class="bgb" style="background-image:url(media/f/DcWHy8rHGvn_0.jpg)"></div>
+  <div class="left"><p class="kick a">Marcas en la historia</p><p class="ev a2">Más allá<br>de la pista</p><p class="res a3">Contenido que la gente comparte</p></div>
+  <div class="phones" data-ph='[{"v":"r-DZJGqT4tGm9","c":"Specialized en el desierto","n":"11 910"},{"v":"r-DdaCztZRjxQ","c":"Mirasol Chevrolet · D-Max"},{"i":["DcWHy8rHGvn_0","DcWHy8rHGvn_1","DcWHy8rHGvn_2"],"c":"Comunicado WRC Chile","n":"12 546"}]'></div>
 </section>
 
 <!-- 14 · Redes 2025 -->
@@ -252,21 +279,6 @@ body:hover #hint{opacity:1}
   </div>
 </section>
 
-<!-- 15 · Lo más visto 2026 -->
-<section class="slide" data-d="11000">
-  <div class="t" style="left:130px;top:200px;width:560px">
-    <div class="bar a"></div>
-    <p class="kick a">Instagram · 2026</p>
-    <p class="h2 a2" style="margin-top:22px">Lo más<br>visto</p>
-    <p class="p a3" style="margin-top:40px">Y el eco: el reel de Motul Ecuador sobre Diego en Gualaceo sumó</p>
-    <p class="num a4 red" style="margin-top:12px;font-size:96px">13 574</p><p class="lab a4">reproducciones</p>
-  </div>
-  <div class="phones" style="right:110px;top:160px">
-    <div class="a2"><div class="ph"><video src="media/v-DZJGqT4tGm9.mp4" poster="media/pv-DZJGqT4tGm9.jpg" muted loop playsinline preload="auto"></video></div><p class="phc"><b>11 910</b>reproducciones</p></div>
-    <div class="a3"><div class="ph"><video src="media/v-Da6uVMoNg_A.mp4" poster="media/pv-Da6uVMoNg_A.jpg" muted loop playsinline preload="auto"></video></div><p class="phc"><b>11 680</b>reproducciones</p></div>
-    <div class="a4"><div class="ph"><video src="media/v-DV7Wz0sjZwr.mp4" poster="media/pv-DV7Wz0sjZwr.jpg" muted loop playsinline preload="auto"></video></div><p class="phc"><b>10 304</b>reproducciones</p></div>
-  </div>
-</section>
 
 <!-- 16 · Team Serrano -->
 <section class="slide" data-d="9000">
@@ -309,6 +321,31 @@ body:hover #hint{opacity:1}
 <div id="hint">Espacio: pausa · ← →</div>
 
 <script>
+const F=s=>'media/f/'+s;
+const FECHAS=[
+ {d:'14–21 feb',k:'Arranque de temporada',ev:'Nabón y Paute',res:'Victoria en el Rally Caminos de Nabón',bg:'nabon.jpg',ph:[{v:'r-DU9lndZDctm',c:'Rueda de prensa de lanzamiento'},{v:'r-DVCCIf5ASzC',c:'Circuitos · 1.ª válida, Paute',n:'9 083'},{i:['nabon.jpg'],c:'Rally Caminos de Nabón'}]},
+ {d:'14–16 mar',k:'Nacional de Rally · 1.ª válida',ev:'Rally Ambato',res:'1.º en categoría y en tracción',bg:'DXqEssyjcTY_1.jpg',ph:[{v:'r-DV2VkllDXLV',c:'Primer día cumplido',n:'6 469'},{v:'r-DV7Wz0sjZwr',c:'Victoria en la primera válida',n:'10 304'}]},
+ {d:'Abril',k:'Nacional de Circuitos · 2.ª válida',ev:'Circuito Tulcán',res:'Lluvia, intensidad y velocidad a fondo',bg:'DXdOJQ3Da3-_0.jpg',ph:[{i:['DXdOJQ3Da3-_0','DXdOJQ3Da3-_1','DXdOJQ3Da3-_2','DXdOJQ3Da3-_3','DXdOJQ3Da3-_4'],c:'Carrusel · Tulcán',n:'6 018'}]},
+ {d:'24–26 abr',k:'Nacional de Rally · 2.ª válida',ev:'Rally Gualaceo',res:'1.º en RC4, en casa',bg:'DXqEssyjcTY_0.jpg',ph:[{v:'r-DXhtYALCblH',c:'Día de carrera con Motul'},{i:['DXqEssyjcTY_0','DXhbJVRkSaV_0','DXqEssyjcTY_1','DXqEssyjcTY_2','DXhbJVRkSaV_1','DXqEssyjcTY_3','DXqEssyjcTY_4','DXhbJVRkSaV_2'],c:'Campeones RC4',n:'6 587'},{v:'r-DXkZCcwgTAl',c:'La noche de Gualaceo',n:'5 090'}]},
+ {d:'29–30 may',k:'Nacional de Rally · 3.ª válida',ev:'Rally Imbabura',res:'1.º en RC4',bg:'DY7y8F0iQJq_0.jpg',ph:[{v:'r-DY76TwKB5nw',c:'Comienza la 3.ª fecha'},{i:['DY7y8F0iQJq_0','DY7y8F0iQJq_1','DY7y8F0iQJq_2','DY7y8F0iQJq_3','DY7y8F0iQJq_4','DY7y8F0iQJq_5','DY7y8F0iQJq_6','DY7y8F0iQJq_7'],c:'Race Day Imbabura',n:'7 665'},{v:'r-DZBeB31NWF_',c:'Nunca es una carrera más',n:'6 910'}]},
+ {d:'27–28 jun',k:'Nacional de Circuitos · 3.ª válida',ev:'Circuito Cañar',res:'Pole y victoria total',bg:'DaGtu5aAeo9_0.jpg',ph:[{v:'r-DaIn8dHx_dl',c:'Victoria total en Cañar',n:'5 253'},{i:['DaGtu5aAeo9_0','DaMWr-tDTsM_0','DaGtu5aAeo9_1','DaGDbHxnIna_0','DaGtu5aAeo9_2','DaMWr-tDTsM_1','DaGtu5aAeo9_3','DaMWr-tDTsM_2'],c:'Carruseles de Cañar',n:'10 358'},{v:'r-Da6uVMoNg_A',c:'Clio vs Fiat Abarth',n:'11 680'}]},
+ {d:'Julio',k:'Nacional de Circuitos · 4.ª válida',ev:'Circuito Salinas',res:'2.º en la categoría Open',bg:'DbHQ2x4nCWI_0.jpg',ph:[{i:['DbHQ2x4nCWI_0','DbHQ2x4nCWI_1','DbHQ2x4nCWI_2','DbHQ2x4nCWI_3','DbHQ2x4nCWI_4'],c:'Fin de semana en Salinas',n:'7 243'},{v:'r-Dbeq1mitD5e',c:'Detrás de cada fecha, un equipo'}]},
+ {d:'4–6 sep',k:'Nacional de Rally · 4.ª válida',ev:'Rally Chimborazo',res:'1.º en RC4 y líder de la Rally Cup South America',bg:'Dc9afkCgWnV_0.jpg',ph:[{i:['Dc4KUgkCSXc_0','Dc4KUgkCSXc_1','Dc4KUgkCSXc_2','Dc4KUgkCSXc_3','Dc4KUgkCSXc_4','Dc4KUgkCSXc_5'],c:'Race Week'},{i:['Dc9afkCgWnV_0','Dc9afkCgWnV_1','Dc9afkCgWnV_2','Dc9afkCgWnV_3','Dc9afkCgWnV_4','Dc9afkCgWnV_5','Dc9afkCgWnV_6'],c:'Gran Rally de Chimborazo',n:'11 786'},{i:['DdF0IezHLZ-_0','DdF0IezHLZ-_1','DdF0IezHLZ-_2','DdF0IezHLZ-_3','DdF0IezHLZ-_4'],c:'Nuevo líder'}]},
+ {d:'Octubre',k:'Nacional de Circuitos · final',ev:'Circuito Ambato',res:'Campeón nacional TC Open',bg:'amb-img_4590.jpg',ph:[{i:['amb-16349b03-9c3d-45fc-ae3d-7b2fa48b3447','amb-img_4414','amb-img_4405','amb-img_4375'],c:'En pista'},{i:['amb-img_4590','amb-img_4587','amb-img_4574'],c:'El título'}]},
+ {d:'20–21 nov',k:'Nacional de Rally · final',ev:'Rally Guaranda',res:'1.º en RC4 · campeones nacionales',bg:'gq-09809.jpg',ph:[{v:'r-guaranda',c:'Última válida'},{i:['gq-09809','gq-09896','gq-09765','gq-09793','gq-09800','gq-09935'],c:'Campeones'},{i:['pub-01','pub-02','pub-08','pub-09','pub-10','pub-13'],c:'El post del título'}]}
+];
+function phoneHTML(list){return list.map((p,k)=>{const cls=['a2','a3','a4'][k]||'a4';let inner;
+  if(p.v){inner=`<video src="${F(p.v)}.mp4" muted loop playsinline preload="metadata"></video><span class="tagph">Reel</span>`}
+  else{const imgs=p.i.map((x,j)=>`<img src="${F(x.endsWith('.jpg')?x:x+'.jpg')}" alt="" loading="lazy" class="${j?'':'on'}">`).join('');
+       inner=`<div class="car">${imgs}</div><span class="tagph">${p.i.length>1?'Carrusel':'Foto'}</span>`+(p.i.length>1?`<div class="cdots">${p.i.map((_,j)=>`<b class="${j?'':'on'}"></b>`).join('')}</div>`:'')}
+  return `<div class="${cls}"><div class="ph">${inner}</div><p class="phc">${p.n?`<b>${p.n}</b>`:''}${p.c}</p></div>`}).join('')}
+(function build(){const host=document.getElementById('fechas');let h=`<section class="slide fx" data-d="5500"><div class="bgb" style="background-image:url(${F('DXqEssyjcTY_0.jpg')})"></div><div class="t" style="left:0;right:0;top:330px;text-align:center"><p class="kick a">Temporada 2026</p><p class="h1 a2" style="margin-top:26px">Fecha a fecha</p><p class="p a3" style="margin-top:26px">Rally y circuitos · lo que pasó y cómo lo contamos</p></div></section>`;
+  for(const f of FECHAS){h+=`<section class="slide fx" data-d="${f.ph.length>1?11000:8500}"><div class="bgb" style="background-image:url(${F(f.bg)})"></div>
+   <div class="left"><p class="date red a">${f.d}</p><p class="kick a2" style="margin-top:30px">${f.k}</p><p class="ev a2" style="margin-top:14px">${f.ev}</p><p class="res a3">${f.res}</p></div>
+   <div class="phones">${phoneHTML(f.ph)}</div></section>`}
+  host.outerHTML=h;
+  document.querySelectorAll('.phones[data-ph]').forEach(el=>{el.innerHTML=phoneHTML(JSON.parse(el.dataset.ph));el.removeAttribute('data-ph')});
+})();
 const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],prog=document.getElementById('prog');
 function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`}
 addEventListener('resize',fit);fit();
@@ -319,7 +356,7 @@ function show(n){
   if(i>=0){const p=slides[i];p.classList.remove('on');vids(p).forEach(v=>setTimeout(()=>{if(!p.classList.contains('on'))v.pause()},900))}
   i=(n+slides.length)%slides.length;const s=slides[i];
   s.querySelectorAll('.a,.a2,.a3,.a4,.a5,.kb,img.bg').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
-  s.classList.add('on');count(s);
+  s.classList.add('on');count(s);carStart(s);
   vids(s).forEach(v=>{v.currentTime=0;v.muted=!(sound&&s.dataset.audio);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})});
   // precarga la siguiente
   vids(slides[(i+1)%slides.length]).forEach(v=>{if(v.preload!=='auto')v.preload='auto'});
@@ -328,6 +365,7 @@ function show(n){
   else{dur=+s.dataset.d;timer=setTimeout(()=>{if(!paused)show(i+1)},dur)}
   t0=performance.now();
 }
+let carT=null;function carStart(s){clearInterval(carT);const cars=[...s.querySelectorAll('.car')];if(!cars.length)return;carT=setInterval(()=>cars.forEach(c=>{const im=[...c.children];if(im.length<2)return;const k=im.findIndex(x=>x.classList.contains('on'));im[k].classList.remove('on');im[(k+1)%im.length].classList.add('on');const d=[...c.parentNode.querySelectorAll('.cdots b')];d.forEach((b,j)=>b.classList.toggle('on',j===(k+1)%im.length))}),1700)}
 function tick(){if(!paused&&dur){prog.style.width=Math.min(100,(performance.now()-t0)/dur*100)+'%'}raf=requestAnimationFrame(tick)}
 function begin(withSound){if(started)return;started=true;sound=withSound;document.getElementById('start').remove();document.body.classList.add('run');
   if(withSound&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
