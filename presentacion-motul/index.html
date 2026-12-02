@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diego Serrano · Temporada 2026</title>
+<meta name="description" content="Presentación en pantalla para la rueda de prensa de Diego Serrano con Motul: temporada 2026 y trayectoria.">
+<meta property="og:image" content="media/g-09809.jpg">
+<style>
+@font-face{font-family:Clash;font-weight:400;src:url(fonts/ClashDisplay-Regular.otf)}
+@font-face{font-family:Clash;font-weight:500;src:url(fonts/ClashDisplay-Medium.otf)}
+@font-face{font-family:Clash;font-weight:600;src:url(fonts/ClashDisplay-Semibold.otf)}
+:root{--ink:#0E0E0E;--hueso:#FFFAF5;--rojo:#E61E32;--muted:rgba(255,250,245,.66)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;color:var(--hueso);font-family:Clash,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.run{cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;margin:-540px 0 0 -960px;transform-origin:50% 50%;background:var(--ink);overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity .9s ease;pointer-events:none}
+.slide.on{opacity:1}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slide.on img.bg,.slide.on .kb{animation:kb 11s ease-out both}
+@keyframes kb{from{transform:scale(1.0)}to{transform:scale(1.09)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,10,10,.88) 0%,rgba(10,10,10,.55) 42%,rgba(10,10,10,0) 75%)}
+.shadeb{position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,10,10,.92) 0%,rgba(10,10,10,.4) 45%,rgba(10,10,10,0) 70%)}
+.dark{position:absolute;inset:0;background:rgba(10,10,10,.58)}
+.bw{filter:grayscale(1) contrast(1.15)}
+.t{position:absolute}
+.kick{font:500 22px/1.3 Clash;letter-spacing:.36em;text-transform:uppercase;color:var(--muted)}
+.h1{font:600 150px/.92 Clash;letter-spacing:.02em;text-transform:uppercase}
+.h2{font:600 92px/1 Clash;letter-spacing:.03em;text-transform:uppercase}
+.h3{font:500 46px/1.2 Clash;letter-spacing:.06em;text-transform:uppercase}
+.p{font:400 30px/1.45 Clash;letter-spacing:.04em;color:rgba(255,250,245,.88)}
+.red{color:var(--rojo)}
+.bar{width:90px;height:6px;background:var(--rojo);margin:0 0 30px}
+.slide.on .a{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .a2{animation:up .9s .35s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .a3{animation:up .9s .7s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .a4{animation:up .9s 1.05s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .a5{animation:up .9s 1.4s cubic-bezier(.2,.7,.2,1) both}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+.logos{position:absolute;top:56px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.logos img{height:58px}
+.logos .mot{height:64px}
+/* split */
+.half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+.half img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.half .cap{position:absolute;left:70px;right:60px;bottom:90px}
+/* listas */
+.list{list-style:none;font:500 44px/1.55 Clash;letter-spacing:.05em;text-transform:uppercase}
+.list li{display:flex;align-items:center;gap:22px}
+.list li:before{content:"";width:16px;height:16px;background:var(--rojo);transform:rotate(45deg);flex:none}
+.list small{font:400 26px Clash;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin-left:10px}
+/* línea de tiempo */
+.tl{position:absolute;left:140px;right:140px;top:520px;height:4px;background:rgba(255,250,245,.25)}
+.tl i{position:absolute;top:-10px;width:24px;height:24px;border-radius:50%;background:var(--hueso)}
+.tl b{position:absolute;top:44px;transform:translateX(-50%);font:600 54px Clash;letter-spacing:.04em}
+.year{font:600 230px/.85 Clash;letter-spacing:-.01em;color:var(--hueso)}
+.year.ghost{color:transparent;-webkit-text-stroke:2px rgba(255,250,245,.7)}
+.photo{position:absolute;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.photo img{width:100%;height:100%;object-fit:cover}
+/* números */
+.num{font:600 120px/1 Clash;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.lab{font:500 24px/1.3 Clash;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+/* teléfonos */
+.phones{position:absolute;display:flex;gap:44px}
+.ph{width:300px;height:533px;border-radius:30px;overflow:hidden;border:3px solid rgba(255,250,245,.85);background:#111;box-shadow:0 30px 70px rgba(0,0,0,.6);position:relative}
+.ph video,.ph img{width:100%;height:100%;object-fit:cover}
+.phc{font:500 21px/1.3 Clash;letter-spacing:.16em;text-transform:uppercase;margin-top:20px;text-align:center;width:300px}
+.phc b{display:block;font:600 40px Clash;letter-spacing:.02em;color:var(--hueso);margin-bottom:4px}
+/* mosaico */
+.mosaic{position:absolute;inset:0;display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;background:#000}
+.mosaic div{overflow:hidden}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic div:first-child{grid-row:span 2}
+/* inicio */
+#start{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:rgba(0,0,0,.82);cursor:pointer;font-family:Clash}
+#start button{font:600 30px Clash;letter-spacing:.18em;text-transform:uppercase;background:var(--rojo);color:#fff;border:0;border-radius:999px;padding:24px 54px;cursor:pointer}
+#start p{color:var(--muted);font-size:20px;letter-spacing:.08em;text-align:center;max-width:620px;line-height:1.5;padding:0 16px}
+#prog{position:absolute;left:0;bottom:0;height:5px;background:var(--rojo);width:0;z-index:9}
+#hint{position:fixed;right:18px;bottom:14px;z-index:20;font:500 13px Clash;letter-spacing:.12em;color:rgba(255,255,255,.4);text-transform:uppercase;opacity:0;transition:opacity .4s}
+body:hover #hint{opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Intro -->
+<section class="slide" data-d="9000">
+  <video class="bg" src="media/intro.mp4" muted loop playsinline preload="auto"></video>
+  <div class="shade"></div>
+  <div class="logos"><img src="media/des-blanco.svg" alt="DES"><img class="mot" src="media/motul.png" alt="Motul"></div>
+  <div class="t" style="left:130px;bottom:170px">
+    <p class="kick a">Temporada 2026 · Rueda de prensa</p>
+    <h1 class="h1 a2" style="margin-top:28px">Diego<br>Serrano</h1>
+    <p class="h3 a3" style="margin-top:30px;color:var(--muted)">Piloto · Cuenca, Ecuador</p>
+  </div>
+</section>
+
+<!-- 2 · 2026 -->
+<section class="slide" data-d="7000">
+  <img class="bg" src="media/g-09809.jpg" alt="">
+  <div class="dark"></div>
+  <div class="t" style="left:0;right:0;top:250px;text-align:center">
+    <p class="kick a">Temporada</p>
+    <p class="a2" style="font:600 330px/1 Clash;letter-spacing:.02em;margin-top:10px">2026</p>
+    <p class="h3 a3" style="margin-top:6px">Doble <span class="red">campeón</span> nacional</p>
+  </div>
+</section>
+
+<!-- 3 · Los dos títulos -->
+<section class="slide" data-d="9000">
+  <div class="half" style="left:0"><img class="kb" src="media/g-09896.jpg" alt="" style="object-position:50% 30%"><div class="shadeb"></div>
+    <div class="cap"><div class="bar a"></div><p class="kick a">Campeonato Nacional de Rally</p><p class="h2 a2" style="margin-top:16px">Campeón<br>RC4</p></div></div>
+  <div class="half" style="left:50%"><img class="kb" src="media/c-img_4590.jpg" alt="" style="object-position:50% 35%"><div class="shadeb"></div>
+    <div class="cap"><div class="bar a3"></div><p class="kick a3">Campeonato Nacional de Circuitos</p><p class="h2 a4" style="margin-top:16px">Campeón<br>TC Open</p></div></div>
+  <div style="position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:var(--rojo)"></div>
+</section>
+
+<!-- 4 · Rally 2026 -->
+<section class="slide" data-d="9000">
+  <img class="bg" src="media/r-nabon.jpg" alt="" style="object-position:50% 40%">
+  <div class="shade"></div>
+  <div class="t" style="left:130px;top:190px">
+    <div class="bar a"></div>
+    <p class="kick a">Nacional de Rally 2026 · Opel Corsa Rally4</p>
+    <p class="h2 a2" style="margin:22px 0 40px">1.º en RC4 en</p>
+    <ul class="list">
+      <li class="a2">Ambato</li><li class="a3">Gualaceo</li><li class="a3">Imbabura</li><li class="a4">Chimborazo</li><li class="a5">Guaranda <small>3.º en la general</small></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 · Circuitos 2026 -->
+<section class="slide" data-d="9000">
+  <img class="bg" src="media/c-16349b03-9c3.jpg" alt="" style="object-position:40% 50%">
+  <div class="shade"></div>
+  <div class="t" style="left:130px;top:200px">
+    <div class="bar a"></div>
+    <p class="kick a">Nacional de Circuitos 2026 · TC Open</p>
+    <p class="h2 a2" style="margin:22px 0 46px">5 válidas.<br>1 título.</p>
+    <p class="p a3">Paute · Tulcán · Cañar · Salinas · Ambato</p>
+    <p class="h3 a4" style="margin-top:40px">Pole y victoria en Cañar</p>
+    <p class="p a4" style="color:var(--muted)">Clasificación en 1:52.188</p>
+  </div>
+</section>
+
+<!-- 6 · Video resumen Guaranda -->
+<section class="slide" data-d="video" data-audio="1">
+  <video class="bg" src="media/resumen-guaranda.mp4" playsinline preload="auto"></video>
+  <div class="t a" style="left:80px;top:60px"><p class="kick" style="color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)">Última válida · Guaranda 2026</p></div>
+</section>
+
+<!-- 7 · El camino -->
+<section class="slide" data-d="6500">
+  <div class="t" style="left:0;right:0;top:250px;text-align:center"><p class="kick a">Trayectoria</p><p class="h2 a2" style="margin-top:20px">De Cuenca al Mundial</p></div>
+  <div class="tl a3"><i style="left:0"></i><i style="left:20%"></i><i style="left:40%"></i><i style="left:60%"></i><i style="left:80%"></i><i style="left:100%;background:var(--rojo)"></i>
+    <b style="left:0">2021</b><b style="left:20%">2022</b><b style="left:40%">2023</b><b style="left:60%">2024</b><b style="left:80%">2025</b><b style="left:100%" class="red">2026</b></div>
+</section>
+
+<!-- 8 · 2022 -->
+<section class="slide" data-d="8000">
+  <div class="photo" style="left:840px;top:140px;width:960px;height:720px"><img class="kb" src="media/t-2022-mexico.jpg" alt=""></div>
+  <div class="t" style="left:130px;top:170px;width:660px">
+    <p class="year a">2022</p>
+    <p class="h3 a2" style="margin-top:40px">RAC 1000 · México</p>
+    <p class="p a3" style="margin-top:18px">Campeonato NACAM de la FIA. Ganadores de su categoría junto a Juan Felipe Serrano.</p>
+    <p class="kick a4" style="margin-top:50px;line-height:1.6">2021 · Nacional de Rally<br>y Seis Horas de Ecuador</p>
+  </div>
+</section>
+
+<!-- 9 · 2023 -->
+<section class="slide" data-d="8000">
+  <img class="bg" src="media/t-2023-portugal.jpg" alt="" style="object-position:50% 45%">
+  <div class="shade"></div>
+  <div class="t" style="left:130px;top:220px;width:820px">
+    <p class="year a">2023</p>
+    <p class="h3 a2" style="margin-top:40px">Mundial de Rally · Portugal</p>
+    <p class="h2 a3 red" style="margin-top:24px">3.º en Rally4</p>
+    <p class="p a4" style="margin-top:20px">Con Juan Felipe Serrano como copiloto.</p>
+  </div>
+</section>
+
+<!-- 10 · 2024 -->
+<section class="slide" data-d="9000">
+  <img class="bg bw" src="media/t-2024-pinas.jpg" alt="" style="object-position:50% 50%">
+  <div class="shade"></div>
+  <div class="t" style="left:130px;top:200px;width:900px">
+    <p class="year a">2024</p>
+    <p class="h3 a2" style="margin-top:40px">Piñas: el golpe más duro</p>
+    <p class="p a3" style="margin-top:34px">Un mes después, <b style="font-weight:600">2.º en el Rally Arauco, Chile.</b></p>
+    <p class="p a4" style="margin-top:10px">En septiembre, de vuelta en el Mundial de Rally en Chile.</p>
+  </div>
+</section>
+
+<!-- 11 · 2025 -->
+<section class="slide" data-d="9000">
+  <img class="bg" src="media/t-2025-rampa.jpg" alt="" style="object-position:50% 50%">
+  <div class="shade"></div>
+  <div class="photo a4" style="right:110px;bottom:110px;width:640px;height:403px;border:4px solid var(--hueso)"><img src="media/t-2025-podio.jpg" alt=""></div>
+  <div class="t" style="left:130px;top:200px;width:900px">
+    <p class="year a">2025</p>
+    <p class="h3 a2" style="margin-top:40px">Mundial de Rally · Chile Biobío</p>
+    <p class="h2 a3 red" style="margin-top:24px">2.º en Rally4</p>
+    <p class="p a4" style="margin-top:20px">Líder de la categoría hasta el último día.</p>
+  </div>
+</section>
+
+<!-- 12 · 2026 cierre de trayectoria -->
+<section class="slide" data-d="7000">
+  <img class="bg" src="media/c-img_4587.jpg" alt="" style="object-position:50% 30%">
+  <div class="shade"></div>
+  <div class="t" style="left:130px;top:250px;width:900px">
+    <p class="year a red">2026</p>
+    <p class="h2 a2" style="margin-top:40px">Doble campeón<br>nacional</p>
+    <p class="p a3" style="margin-top:24px">Rally RC4 y Circuitos TC Open.</p>
+  </div>
+</section>
+
+<!-- 13 · Motul -->
+<section class="slide" data-d="12000">
+  <video class="bg" src="media/motul-arco.mp4" muted loop playsinline preload="auto"></video>
+  <div class="dark" style="background:rgba(10,10,10,.62)"></div>
+  <div class="t" style="left:130px;top:170px;width:700px">
+    <img class="a" src="media/motul.png" alt="Motul" style="height:120px">
+    <p class="h2 a2" style="margin-top:40px">En cada<br>kilómetro</p>
+    <p class="num a3" style="margin-top:50px">29 <span style="font-size:60px;color:var(--muted)">de 34</span></p>
+    <p class="lab a3">publicaciones de 2026 con Motul</p>
+  </div>
+  <div class="phones" style="right:150px;top:150px;gap:60px">
+    <div class="a2"><div class="ph"><video src="media/v-taxi.mp4" muted loop playsinline preload="auto"></video></div><p class="phc">El taxi de Don Paúl</p></div>
+    <div class="a3"><div class="ph"><video src="media/v-brasil.mp4" muted loop playsinline preload="auto"></video></div><p class="phc">Gran Premio de Brasil</p></div>
+  </div>
+</section>
+
+<!-- 14 · Redes 2025 -->
+<section class="slide" data-d="9000">
+  <video class="bg" src="media/aficion.mp4" muted loop playsinline preload="auto"></video>
+  <div class="dark" style="background:rgba(10,10,10,.7)"></div>
+  <div class="t" style="left:0;right:0;top:190px;text-align:center"><p class="kick a">Redes · Instagram, Facebook y TikTok · 2025</p><p class="h2 a2" style="margin-top:20px">La afición también corre</p></div>
+  <div class="t" style="left:130px;right:130px;top:560px;display:flex;justify-content:space-between;text-align:center">
+    <div class="a3" style="flex:1"><p class="num" data-n="1141533">1 141 533</p><p class="lab">visualizaciones</p></div>
+    <div class="a4" style="flex:1"><p class="num" data-n="892450">892 450</p><p class="lab">cuentas alcanzadas</p></div>
+    <div class="a5" style="flex:1"><p class="num" data-n="9056">9 056</p><p class="lab">seguidores</p></div>
+  </div>
+</section>
+
+<!-- 15 · Lo más visto 2026 -->
+<section class="slide" data-d="11000">
+  <div class="t" style="left:130px;top:200px;width:560px">
+    <div class="bar a"></div>
+    <p class="kick a">Instagram · 2026</p>
+    <p class="h2 a2" style="margin-top:22px">Lo más<br>visto</p>
+    <p class="p a3" style="margin-top:40px">Y el eco: el reel de Motul Ecuador sobre Diego en Gualaceo sumó</p>
+    <p class="num a4 red" style="margin-top:12px;font-size:96px">13 574</p><p class="lab a4">reproducciones</p>
+  </div>
+  <div class="phones" style="right:110px;top:160px">
+    <div class="a2"><div class="ph"><video src="media/v-DZJGqT4tGm9.mp4" poster="media/pv-DZJGqT4tGm9.jpg" muted loop playsinline preload="auto"></video></div><p class="phc"><b>11 910</b>reproducciones</p></div>
+    <div class="a3"><div class="ph"><video src="media/v-Da6uVMoNg_A.mp4" poster="media/pv-Da6uVMoNg_A.jpg" muted loop playsinline preload="auto"></video></div><p class="phc"><b>11 680</b>reproducciones</p></div>
+    <div class="a4"><div class="ph"><video src="media/v-DV7Wz0sjZwr.mp4" poster="media/pv-DV7Wz0sjZwr.jpg" muted loop playsinline preload="auto"></video></div><p class="phc"><b>10 304</b>reproducciones</p></div>
+  </div>
+</section>
+
+<!-- 16 · Team Serrano -->
+<section class="slide" data-d="9000">
+  <div class="mosaic">
+    <div><img class="kb" src="media/g-09765.jpg" alt=""></div>
+    <div><img class="kb" src="media/g-09793.jpg" alt=""></div>
+    <div><img class="kb" src="media/c-img_4574.jpg" alt="" style="object-position:50% 25%"></div>
+    <div><img class="kb" src="media/g-09800.jpg" alt=""></div>
+    <div><img class="kb" src="media/g-09724.jpg" alt="" style="object-position:70% 50%"></div>
+  </div>
+  <div class="shadeb"></div>
+  <div class="t" style="left:90px;bottom:80px"><p class="kick a">Familia · equipo · afición</p><p class="h2 a2" style="margin-top:14px">Team Serrano</p></div>
+</section>
+
+<!-- 17 · Auspiciantes -->
+<section class="slide" data-d="8000">
+  <div class="t" style="left:0;right:0;top:170px;text-align:center">
+    <p class="kick a">Gracias a quienes nos impulsan</p>
+    <img class="a2" src="media/motul.png" alt="Motul" style="height:170px;margin-top:60px">
+    <img class="a3" src="media/auspiciantes-blanco.svg" alt="Auspiciantes" style="display:block;width:1500px;margin:110px auto 0">
+  </div>
+</section>
+
+<!-- 18 · Cierre -->
+<section class="slide" data-d="9000">
+  <video class="bg" src="media/noche.mp4" muted loop playsinline preload="auto"></video>
+  <div class="dark" style="background:rgba(10,10,10,.55)"></div>
+  <div class="t" style="left:0;right:0;top:290px;text-align:center">
+    <img class="a" src="media/des-blanco.svg" alt="DES" style="height:110px">
+    <p class="h1 a2" style="margin-top:50px;font-size:130px">Gracias, Motul</p>
+    <p class="kick a3" style="margin-top:40px">Diego Serrano · Team Serrano · 2026</p>
+  </div>
+  <img class="a4" src="media/logo-psm-blanco.svg" alt="Pro Motion Sport Marketing" style="position:absolute;right:70px;bottom:50px;height:34px;opacity:.8">
+</section>
+
+<div id="prog"></div>
+</div>
+
+<div id="start"><button id="go">Iniciar presentación</button><p>Se abre en pantalla completa, con sonido, y pasa sola en bucle. Si nadie toca, empieza sin sonido en 8 segundos. Teclas: espacio pausa, flechas para cambiar de lámina.</p></div>
+<div id="hint">Espacio: pausa · ← →</div>
+
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],prog=document.getElementById('prog');
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${s})`}
+addEventListener('resize',fit);fit();
+let i=-1,timer=null,t0=0,dur=0,paused=false,sound=false,started=false,raf;
+function vids(s){return [...s.querySelectorAll('video')]}
+function count(s){s.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n,st=performance.now();const f=now=>{const k=Math.min(1,(now-st)/1800),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e).toLocaleString('es-EC').replace(/[.,]/g,' ');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function show(n){
+  if(i>=0){const p=slides[i];p.classList.remove('on');vids(p).forEach(v=>setTimeout(()=>{if(!p.classList.contains('on'))v.pause()},900))}
+  i=(n+slides.length)%slides.length;const s=slides[i];
+  s.querySelectorAll('.a,.a2,.a3,.a4,.a5,.kb,img.bg').forEach(el=>{el.style.animation='none';el.offsetHeight;el.style.animation=''});
+  s.classList.add('on');count(s);
+  vids(s).forEach(v=>{v.currentTime=0;v.muted=!(sound&&s.dataset.audio);v.play().catch(()=>{v.muted=true;v.play().catch(()=>{})})});
+  // precarga la siguiente
+  vids(slides[(i+1)%slides.length]).forEach(v=>{if(v.preload!=='auto')v.preload='auto'});
+  clearTimeout(timer);
+  if(s.dataset.d==='video'){const v=s.querySelector('video');dur=(v.duration&&isFinite(v.duration)?v.duration*1000:52000);v.onended=()=>{if(!paused)show(i+1)};timer=setTimeout(()=>{if(!paused)show(i+1)},dur+1500)}
+  else{dur=+s.dataset.d;timer=setTimeout(()=>{if(!paused)show(i+1)},dur)}
+  t0=performance.now();
+}
+function tick(){if(!paused&&dur){prog.style.width=Math.min(100,(performance.now()-t0)/dur*100)+'%'}raf=requestAnimationFrame(tick)}
+function begin(withSound){if(started)return;started=true;sound=withSound;document.getElementById('start').remove();document.body.classList.add('run');
+  if(withSound&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+  show(0);tick()}
+document.getElementById('go').onclick=e=>{e.stopPropagation();begin(true)};
+document.getElementById('start').onclick=()=>begin(true);
+setTimeout(()=>begin(false),8000);
+addEventListener('keydown',e=>{if(!started)return;
+  if(e.key===' '){e.preventDefault();paused=!paused;const s=slides[i];vids(s).forEach(v=>paused?v.pause():v.play());if(!paused){clearTimeout(timer);const left=Math.max(1500,dur-(performance.now()-t0));t0=performance.now()-(dur-left);timer=setTimeout(()=>show(i+1),left)}else clearTimeout(timer)}
+  if(e.key==='ArrowRight'){paused=false;show(i+1)}
+  if(e.key==='ArrowLeft'){paused=false;show(i-1)}
+  if(e.key==='f'&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()});
+addEventListener('click',()=>{if(started&&!sound){sound=true;const s=slides[i];if(s.dataset.audio)vids(s).forEach(v=>v.muted=false)}});
+</script>
+</body>
+</html>
