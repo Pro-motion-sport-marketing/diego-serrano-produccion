@@ -50,12 +50,27 @@ footer img{height:22px}
 </head>
 <body>
 <div class="wrap">
-<header><img src="media/des-blanco.svg" alt="DES Diego Serrano"><span class="tag">Vista previa · Diciembre 2026</span></header>
+<header><img src="media/des-blanco.svg" alt="DES Diego Serrano"><span class="tag">Listo para publicar · Diciembre 2026</span></header>
 <div class="hero">
   <p class="kick">Carrusel para Instagram · 13 láminas · 4:5</p>
   <h1>Gracias por estar</h1>
   <p class="lead">Rueda de prensa de cierre de la temporada 2026 con Motul y Tedasa. Las fotos horizontales están divididas en dos láminas que se unen al pasar.</p>
 </div>
+
+<section class="block" id="celular" style="border-top:0;padding-top:6px">
+  <div style="background:var(--ink2);border:1px solid var(--linea);border-radius:16px;padding:22px">
+    <h2 style="margin-bottom:12px">Subir desde el celular</h2>
+    <ol style="color:rgba(255,250,245,.88);font-size:16px;margin:0 0 16px 20px;display:grid;gap:6px">
+      <li>Toca <b>Preparar</b> y espera a que carguen las 13 fotos.</li>
+      <li>Toca <b>Guardar en Fotos</b> y elige “Guardar 13 imágenes”.</li>
+      <li>En Instagram de Diego: <b>+</b> → Publicación → selecciona varias, del 01 al 13 en ese orden.</li>
+      <li>Pega el copy (botón <b>Copiar copy</b>).</li>
+      <li>Etiquetar personas → <b>Invitar colaboradores</b>: @juanfelipeserrano, @pro_motion.ec, @motulecu y @tedasa.</li>
+    </ol>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="prep">Preparar 13 fotos</button><button class="btn" id="share" disabled style="opacity:.5;background:transparent;border:1px solid var(--linea)">Guardar en Fotos</button><button class="btn" id="copy2" style="background:transparent;border:1px solid var(--linea)">Copiar copy</button></div>
+    <p id="st" style="margin-top:12px;color:var(--muted);font-size:14px"></p>
+  </div>
+</section>
 
 <div class="stage">
   <div class="phone">
@@ -87,7 +102,7 @@ Gracias a todos los que estuvieron presentes y a cada persona que se tomó un mo
 Gracias a mis auspiciantes por creer en este proyecto y a todo mi equipo por estar en cada kilómetro 💪🏽🇪🇨
 
 @motulecu @tedasa @zhumirtradicion @mirasolchevrolet @autototal.cuenca @motorepublic1 @factorybikemundo @lataqueria57ec @finsok.ec @stage3ec</div>
-    <div class="collab"><b>Colaboración:</b> @juanfelipeserrano · @pro_motion.ec · @motulecu · @tedasa · MT Automovilismo</div>
+    <div class="collab"><b>Colaboración:</b> @juanfelipeserrano · @pro_motion.ec · @motulecu · @tedasa</div>
   </div>
 </div>
 
@@ -103,7 +118,6 @@ Gracias a mis auspiciantes por creer en este proyecto y a todo mi equipo por est
   <ul class="notes">
     <li><b>13 láminas:</b> la publicación automática de Instagram (Metricool) acepta máximo 10 por carrusel. Para que salgan las 13 hay que subirlo desde la app de Instagram, que acepta hasta 20.</li>
     <li><b>Orden de subida:</b> del 01 al 13. Las parejas a/b son una misma foto partida en dos; si se cambia el orden, se rompe la unión.</li>
-    <li><b>MT Automovilismo:</b> falta confirmar su usuario de Instagram para invitarlo como colaborador.</li>
   </ul>
 </section>
 
@@ -117,6 +131,14 @@ t.addEventListener('scroll',()=>requestAnimationFrame(upd));upd();
 function go(i){t.scrollTo({left:Math.max(0,Math.min(items.length-1,i))*t.clientWidth,behavior:'smooth'})}
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 document.getElementById('copy').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('caption').innerText);e.target.textContent='Copiado ✓'}catch(_){e.target.textContent='Selecciona y copia'}setTimeout(()=>e.target.textContent='Copiar texto',2200)};
+
+const FILES=[...document.querySelectorAll('#track img')].map(i=>i.getAttribute('src').split('/').pop());
+let blobs=null;const st=document.getElementById('st'),sh=document.getElementById('share');
+document.getElementById('prep').onclick=async()=>{try{const out=[];let n=0;st.textContent='Cargando 0 / '+FILES.length+'…';
+ for(const f of FILES){const b=await (await fetch('media/'+f)).blob();out.push(new File([b],f,{type:'image/jpeg'}));st.textContent='Cargando '+(++n)+' / '+FILES.length+'…'}
+ blobs=out;sh.disabled=false;sh.style.opacity=1;st.textContent='Listo. Ahora toca “Guardar en Fotos”.'}catch(e){st.textContent='No se pudo cargar: '+e.message}};
+sh.onclick=async()=>{if(!blobs)return;try{if(navigator.canShare&&navigator.canShare({files:blobs})){await navigator.share({files:blobs});st.textContent='Guardadas. Ya puedes abrir Instagram.'}else{st.textContent='Este navegador no permite guardar todas juntas. Usa “Descargar todo (.zip)” más abajo.'}}catch(e){st.textContent='Cancelado: '+e.message}};
+document.getElementById('copy2').onclick=async e=>{try{await navigator.clipboard.writeText(document.getElementById('caption').innerText);e.target.textContent='Copiado ✓'}catch(_){e.target.textContent='Copia el texto de abajo'}};
 </script>
 </body>
 </html>
